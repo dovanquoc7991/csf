@@ -7,6 +7,7 @@ import ServicesSection from "@/components/ServicesSection";
 import VisionSection from "@/components/VisionSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import BlogSection from "@/components/BlogSection";
+import NewsletterSection from "@/components/NewsletterSection";
 import ContactSection from "@/components/ContactSection";
 import { useEffect } from "react";
 import { useLocation } from "wouter";
@@ -43,6 +44,7 @@ export default function Home() {
         <VisionSection />
         <TestimonialsSection />
         <BlogSection />
+        <NewsletterSection />
         <ContactSection />
       </main>
       <Footer />

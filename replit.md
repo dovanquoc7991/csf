@@ -33,6 +33,12 @@ A bilingual (Vietnamese / English) marketing website for **Công ty TNHH Tư v�
 - `/admin` — dashboard for creating, editing, publishing/un-publishing and deleting posts.
 - Admin shortcut button appears in the header when an admin is logged in.
 
+### Newsletter
+- `NewsletterSection` placed before the contact section on the home page.
+- POST `/api/newsletter` (public) — collects an email + optional name, deduplicates by email.
+- GET `/api/admin/newsletter` (admin) — list of all subscribers.
+- Stored in the `newsletter_subscribers` table.
+
 ## Important Files
 
 - `shared/schema.ts` — Drizzle tables: `users` (with `role`), `services`, `testimonials`, `contactSubmissions`, `posts`.

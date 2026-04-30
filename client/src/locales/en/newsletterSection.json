@@ -1,0 +1,16 @@
+{
+  "title": "Subscribe to CSF newsletter",
+  "subtitle": "Be the first to receive new articles, insights and trends about food technology.",
+  "name_placeholder": "Your name (optional)",
+  "email_placeholder": "Your email",
+  "submit": "Subscribe",
+  "submitting": "Sending...",
+  "done": "Subscribed",
+  "privacy": "We respect your privacy. You can unsubscribe at any time.",
+  "success_title": "Subscribed successfully",
+  "success_desc": "Thank you for subscribing to CSF Solution.",
+  "already_subscribed_title": "Already subscribed",
+  "already_subscribed_desc": "This email is already in our newsletter list.",
+  "error_title": "Something went wrong",
+  "error_desc": "Please check your email and try again."
+}

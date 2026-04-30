@@ -1,0 +1,16 @@
+{
+  "title": "Nhận bản tin từ CSF",
+  "subtitle": "Nhận sớm các bài viết, kiến thức và xu hướng mới nhất về công nghệ thực phẩm.",
+  "name_placeholder": "Họ tên (tuỳ chọn)",
+  "email_placeholder": "Email của bạn",
+  "submit": "Đăng ký nhận tin",
+  "submitting": "Đang gửi...",
+  "done": "Đã đăng ký",
+  "privacy": "Chúng tôi tôn trọng quyền riêng tư. Bạn có thể huỷ đăng ký bất kỳ lúc nào.",
+  "success_title": "Đăng ký thành công",
+  "success_desc": "Cảm ơn bạn đã đăng ký nhận tin từ CSF Solution.",
+  "already_subscribed_title": "Bạn đã đăng ký rồi",
+  "already_subscribed_desc": "Email này đã có trong danh sách nhận tin của chúng tôi.",
+  "error_title": "Có lỗi xảy ra",
+  "error_desc": "Vui lòng kiểm tra email và thử lại."
+}

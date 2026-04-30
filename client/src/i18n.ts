@@ -13,6 +13,7 @@ import enServicesSection from "./locales/en/servicesSection.json";
 import enTestimonnialsSection from "./locales/en/testimonnialsSection.json";
 import enVisionSection from "./locales/en/visionSection.json";
 import enBlogSection from "./locales/en/blogSection.json";
+import enNewsletterSection from "./locales/en/newsletterSection.json";
 
 import viCommon from "./locales/vi/common.json";
 import viAboutSection from "./locales/vi/aboutSection.json";
@@ -26,6 +27,7 @@ import viServicesSection from "./locales/vi/servicesSection.json";
 import viTestimonnialsSection from "./locales/vi/testimonnialsSection.json";
 import viVisionSection from "./locales/vi/visionSection.json";
 import viBlogSection from "./locales/vi/blogSection.json";
+import viNewsletterSection from "./locales/vi/newsletterSection.json";
 
 const savedLang = localStorage.getItem("lang") || "vi";
 i18n.use(initReactI18next).init({
@@ -43,6 +45,7 @@ i18n.use(initReactI18next).init({
       servicesSection: enServicesSection,
       testimonnialsSection: enTestimonnialsSection,
       blogSection: enBlogSection,
+      newsletterSection: enNewsletterSection,
     },
     vi: {
       common: viCommon,

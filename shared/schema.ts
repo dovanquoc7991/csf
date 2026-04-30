@@ -103,3 +103,19 @@ export const postsUpdateSchema = postsInsertSchema.partial();
 
 export type PostInsert = z.infer<typeof postsInsertSchema>;
 export type Post = typeof posts.$inferSelect;
+
+// Newsletter subscribers
+export const newsletterSubscribers = pgTable("newsletter_subscribers", {
+  id: serial("id").primaryKey(),
+  email: text("email").notNull().unique(),
+  name: text("name"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const newsletterInsertSchema = createInsertSchema(newsletterSubscribers, {
+  email: (s) => s.email("Email không hợp lệ"),
+  name: (s) => s.optional(),
+});
+
+export type NewsletterInsert = z.infer<typeof newsletterInsertSchema>;
+export type NewsletterSubscriber = typeof newsletterSubscribers.$inferSelect;

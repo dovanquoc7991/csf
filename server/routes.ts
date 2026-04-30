@@ -10,6 +10,8 @@ import {
   postsInsertSchema,
   postsUpdateSchema,
   users,
+  newsletterSubscribers,
+  newsletterInsertSchema,
 } from "@shared/schema";
 import { eq, desc } from "drizzle-orm";
 import { z } from "zod";
@@ -124,6 +126,47 @@ export async function registerRoutes(app: Express): Promise<Server> {
       return res.status(500).json({ error: "Failed to submit contact form" });
     }
   });
+
+  // ---------- Newsletter ----------
+  app.post(`${apiPrefix}/newsletter`, async (req, res) => {
+    try {
+      const data = newsletterInsertSchema.parse(req.body);
+      const existing = await db.query.newsletterSubscribers.findFirst({
+        where: eq(newsletterSubscribers.email, data.email),
+      });
+      if (existing) {
+        return res.status(200).json({
+          ok: true,
+          alreadySubscribed: true,
+          message: "Bạn đã đăng ký nhận tin trước đó. Cảm ơn bạn!",
+        });
+      }
+      const [created] = await db
+        .insert(newsletterSubscribers)
+        .values(data)
+        .returning();
+      return res.status(201).json({ ok: true, subscriber: created });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res
+          .status(400)
+          .json({ error: "Dữ liệu không hợp lệ", details: error.errors });
+      }
+      console.error(error);
+      return res.status(500).json({ error: "Không đăng ký được" });
+    }
+  });
+
+  app.get(
+    `${apiPrefix}/admin/newsletter`,
+    requireAdmin,
+    async (_req, res) => {
+      const all = await db.query.newsletterSubscribers.findMany({
+        orderBy: [desc(newsletterSubscribers.createdAt)],
+      });
+      res.json(all);
+    },
+  );
 
   // ---------- Posts (public) ----------
   app.get(`${apiPrefix}/posts`, async (_req, res) => {
