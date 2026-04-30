@@ -6,6 +6,7 @@ import MissionSection from "@/components/MissionSection";
 import ServicesSection from "@/components/ServicesSection";
 import VisionSection from "@/components/VisionSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import BlogSection from "@/components/BlogSection";
 import ContactSection from "@/components/ContactSection";
 import { useEffect } from "react";
 import { useLocation } from "wouter";
@@ -14,14 +15,9 @@ export default function Home() {
   const [location] = useLocation();
 
   useEffect(() => {
-    // Extract hash from URL if exists
     const hash = window.location.hash;
-    
     if (hash) {
-      // Remove the # symbol
       const elementId = hash.slice(1);
-      
-      // Give time for the page to render
       setTimeout(() => {
         const element = document.getElementById(elementId);
         if (element) {
@@ -32,7 +28,6 @@ export default function Home() {
         }
       }, 100);
     } else {
-      // Scroll to top when navigating to the home page
       window.scrollTo(0, 0);
     }
   }, [location]);
@@ -47,6 +42,7 @@ export default function Home() {
         <ServicesSection />
         <VisionSection />
         <TestimonialsSection />
+        <BlogSection />
         <ContactSection />
       </main>
       <Footer />

@@ -1,13 +1,14 @@
 import { pgTable, text, serial, integer, boolean, timestamp } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
-import { relations } from "drizzle-orm";
 
 // Users table
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
+  role: text("role").notNull().default("user"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
 export const insertUserSchema = createInsertSchema(users).pick({
@@ -78,3 +79,27 @@ export const contactSubmissionInsertSchema = createInsertSchema(contactSubmissio
 
 export type ContactSubmissionInsert = z.infer<typeof contactSubmissionInsertSchema>;
 export type ContactSubmission = typeof contactSubmissions.$inferSelect;
+
+// Posts (admin-shared articles)
+export const posts = pgTable("posts", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  excerpt: text("excerpt").notNull(),
+  content: text("content").notNull(),
+  imageUrl: text("image_url"),
+  authorId: integer("author_id").references(() => users.id),
+  published: boolean("published").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const postsInsertSchema = createInsertSchema(posts, {
+  title: (schema) => schema.min(3, "Tiêu đề tối thiểu 3 ký tự"),
+  excerpt: (schema) => schema.min(10, "Tóm tắt tối thiểu 10 ký tự"),
+  content: (schema) => schema.min(20, "Nội dung tối thiểu 20 ký tự"),
+});
+
+export const postsUpdateSchema = postsInsertSchema.partial();
+
+export type PostInsert = z.infer<typeof postsInsertSchema>;
+export type Post = typeof posts.$inferSelect;
