@@ -43,36 +43,39 @@ export default function PostDetail() {
 
         {post && (
           <>
-            <section className="bg-gradient-to-r from-primary to-primary/80 text-white py-16">
-              <div className="container mx-auto px-4 max-w-4xl">
+            <section className="relative bg-gradient-to-br from-primary via-emerald-700 to-primary text-white py-20 md:py-24 overflow-hidden">
+              <div className="absolute -top-32 -right-20 w-96 h-96 bg-accent/15 rounded-full blur-3xl" />
+              <div className="absolute -bottom-32 -left-20 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
+              <div className="container mx-auto px-4 max-w-4xl relative">
                 <Link
                   href="/posts"
-                  className="text-white/80 hover:text-white text-sm inline-flex items-center mb-4"
+                  className="text-white/85 hover:text-white text-sm inline-flex items-center mb-6 bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-2 rounded-full hover:bg-white/20 transition-all"
                 >
                   <i className="fas fa-arrow-left mr-2" /> Tất cả bài viết
                 </Link>
-                <h1 className="text-3xl md:text-5xl font-bold font-heading mb-4">
+                <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold font-heading mb-5 leading-tight">
                   {post.title}
                 </h1>
-                <p className="text-white/80">
+                <div className="flex items-center gap-3 text-white/85 text-sm">
+                  <i className="fas fa-calendar-alt text-accent" />
                   {new Date(post.createdAt).toLocaleDateString("vi-VN", {
                     year: "numeric",
                     month: "long",
                     day: "numeric",
                   })}
-                </p>
+                </div>
               </div>
             </section>
 
-            <article className="container mx-auto px-4 py-12 max-w-4xl">
+            <article className="container mx-auto px-4 py-12 md:py-16 max-w-4xl">
               {post.imageUrl && (
                 <img
                   src={post.imageUrl}
                   alt={post.title}
-                  className="w-full h-64 md:h-96 object-cover rounded-xl shadow-lg mb-8"
+                  className="w-full h-64 md:h-[420px] object-cover rounded-3xl shadow-2xl mb-10 -mt-20 md:-mt-24 relative z-10 border-4 border-white"
                 />
               )}
-              <p className="text-lg text-gray-600 italic border-l-4 border-primary pl-4 mb-8">
+              <p className="text-lg text-gray-700 italic border-l-4 border-primary pl-5 mb-10 bg-gradient-to-r from-primary/5 to-transparent py-4 rounded-r-lg">
                 {post.excerpt}
               </p>
               <div className="prose prose-lg max-w-none text-gray-800 whitespace-pre-wrap leading-relaxed">

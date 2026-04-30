@@ -39,6 +39,13 @@ A bilingual (Vietnamese / English) marketing website for **Công ty TNHH Tư v�
 - GET `/api/admin/newsletter` (admin) — list of all subscribers.
 - Stored in the `newsletter_subscribers` table.
 
+### Layout & visual system
+- Shared `SectionHeader` component (badge + title + gradient accent + subtitle) used across all sections for consistency.
+- All sections use framer-motion scroll-triggered entrance animations.
+- Section backgrounds: white / soft gray / gradient primary, with blurred color blobs and subtle grid/dot overlays for depth.
+- Cards: rounded-2xl/3xl, gradient icon badges, hover lift + shadow growth, top accent line on hover.
+- Vision and Mission sections highlight key content via gradient cards with quote marks and floating stat callouts.
+
 ## Important Files
 
 - `shared/schema.ts` — Drizzle tables: `users` (with `role`), `services`, `testimonials`, `contactSubmissions`, `posts`.
