@@ -4,32 +4,49 @@ import { useAuth } from "@/hooks/use-auth";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Editor } from "@tinymce/tinymce-react";
 import { useToast } from "@/hooks/use-toast";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 import logo from "@/imgs/log.png";
 
+export const tinymceConfig = {
+  tinymceScriptSrc: "../../../tinymce/tinymce.min.js",
+  init: {
+    license_key: 'gpl',
+    height: 750,
+    menubar: true,
+    plugins: [
+      'advlist autolink lists link image charmap preview anchor',
+      'searchreplace visualblocks code fullscreen',
+      'table',
+      'insertdatetime media table paste code help wordcount'
+    ],
+    fontsize_formats: '8pt 10pt 12pt 14pt 18pt 24pt 36pt',
+    toolbar:
+      'undo redo | formatselect | fontsizeselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | image | table | removeformat | help',
+    content_style: 'body { font-family:Tahoma, Arial, sans-serif; font-size:16px }',
+    image_dimensions: true,
+    object_resizing: 'img' as const,
+    language: 'vi',
+    branding: false,
+    placeholder: "Viết nội dung bài chia sẻ tại đây...",
+  },
+};
+
 interface AdminPost {
   id: number;
   title: string;
   excerpt: string;
-  content: string;
-  imageUrl: string | null;
+  fullContent: string;
+  image: string | null;
   published: boolean;
-  createdAt: string;
+  created_at: string;
 }
 
-interface Subscriber {
-  id: number;
-  email: string;
-  name: string | null;
-  createdAt: string;
-}
-
-type View = "dashboard" | "posts" | "new-post" | "edit-post" | "subscribers";
+type View = "dashboard" | "posts" | "new-post" | "edit-post";
 
 const NAV_ITEMS = [
   {
@@ -50,12 +67,6 @@ const NAV_ITEMS = [
     view: "new-post" as View,
     group: "posts",
   },
-  {
-    label: "Người đăng ký newsletter",
-    icon: "fas fa-envelope-open-text",
-    view: "subscribers" as View,
-    group: "newsletter",
-  },
 ];
 
 export default function Admin() {
@@ -67,41 +78,34 @@ export default function Admin() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
-    if (!loading && (!user || user.role !== "admin")) {
+    if (!loading && !user) {
       setLocation("/admin/login");
     }
   }, [user, loading, setLocation]);
 
   const { data: posts = [], isLoading: postsLoading } = useQuery<AdminPost[]>({
-    queryKey: ["/api/admin/posts"],
-    enabled: !!user && user.role === "admin",
-  });
-
-  const { data: subscribers = [], isLoading: subLoading } = useQuery<Subscriber[]>({
-    queryKey: ["/api/admin/newsletter"],
-    enabled: !!user && user.role === "admin",
+    queryKey: ["http://localhost:8000/api/posts"],
+    enabled: !!user,
   });
 
   const deleteMutation = useMutation({
     mutationFn: async (id: number) => {
-      await apiRequest("DELETE", `/api/admin/posts/${id}`);
+      await apiRequest("DELETE", `http://localhost:8000/api/posts/${id}`);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/posts"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/posts"] });
+      queryClient.invalidateQueries({ queryKey: ["http://localhost:8000/api/posts"] });
       toast({ title: "Đã xoá bài viết" });
     },
   });
 
   const togglePublish = useMutation({
     mutationFn: async (post: AdminPost) => {
-      await apiRequest("PUT", `/api/admin/posts/${post.id}`, {
+      await apiRequest("PUT", `http://localhost:8000/api/posts/${post.id}`, {
         published: !post.published,
       });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/posts"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/posts"] });
+      queryClient.invalidateQueries({ queryKey: ["http://localhost:8000/api/posts"] });
     },
   });
 
@@ -179,16 +183,6 @@ export default function Admin() {
               onClick={() => handleNavClick(item.view)}
             />
           ))}
-
-          <NavGroup label="Newsletter" />
-          {NAV_ITEMS.filter((n) => n.group === "newsletter").map((item) => (
-            <NavItem
-              key={item.view}
-              item={item}
-              active={view === item.view}
-              onClick={() => handleNavClick(item.view)}
-            />
-          ))}
         </nav>
 
         <div className="p-4 border-t border-gray-100 space-y-2">
@@ -247,11 +241,9 @@ export default function Admin() {
               posts={posts}
               publishedCount={publishedCount}
               draftCount={draftCount}
-              subscriberCount={subscribers.length}
               loading={postsLoading}
               onGoToPosts={() => handleNavClick("posts")}
               onGoToNew={() => handleNavClick("new-post")}
-              onGoToSubs={() => handleNavClick("subscribers")}
             />
           )}
 
@@ -275,12 +267,6 @@ export default function Admin() {
             />
           )}
 
-          {view === "subscribers" && (
-            <SubscribersView
-              subscribers={subscribers}
-              loading={subLoading}
-            />
-          )}
         </main>
       </div>
     </div>
@@ -378,20 +364,16 @@ function DashboardView({
   posts,
   publishedCount,
   draftCount,
-  subscriberCount,
   loading,
   onGoToPosts,
   onGoToNew,
-  onGoToSubs,
 }: {
   posts: AdminPost[];
   publishedCount: number;
   draftCount: number;
-  subscriberCount: number;
   loading: boolean;
   onGoToPosts: () => void;
   onGoToNew: () => void;
-  onGoToSubs: () => void;
 }) {
   return (
     <div>
@@ -400,7 +382,7 @@ function DashboardView({
         <p className="text-gray-500 text-sm mt-1">Thống kê hệ thống CSF Solution</p>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
         <StatCard
           label="Tổng bài viết"
           value={loading ? "…" : posts.length}
@@ -421,13 +403,6 @@ function DashboardView({
           icon="fas fa-pencil-alt"
           color="text-amber-600"
           onClick={onGoToPosts}
-        />
-        <StatCard
-          label="Người đăng ký"
-          value={loading ? "…" : subscriberCount}
-          icon="fas fa-users"
-          color="text-blue-600"
-          onClick={onGoToSubs}
         />
       </div>
 
@@ -460,7 +435,7 @@ function DashboardView({
                       {p.title}
                     </div>
                     <div className="text-xs text-gray-400">
-                      {new Date(p.createdAt).toLocaleDateString("vi-VN")}
+                      {new Date(p.created_at).toLocaleDateString("vi-VN")}
                     </div>
                   </div>
                   <span
@@ -495,13 +470,6 @@ function DashboardView({
             >
               <i className="fas fa-list-ul text-gray-400" />
               Quản lý bài viết
-            </button>
-            <button
-              onClick={onGoToSubs}
-              className="w-full flex items-center gap-3 p-3 rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors text-sm font-medium"
-            >
-              <i className="fas fa-envelope text-gray-400" />
-              Xem người đăng ký
             </button>
             <a
               href="/"
@@ -564,9 +532,9 @@ function PostsView({
                 key={p.id}
                 className="flex flex-col md:flex-row md:items-center gap-4 p-4 hover:bg-gray-50/50 transition-colors"
               >
-                {p.imageUrl ? (
+                {p.image ? (
                   <img
-                    src={p.imageUrl}
+                    src={p.image}
                     alt={p.title}
                     className="w-full md:w-28 h-20 object-cover rounded-xl flex-shrink-0"
                   />
@@ -597,7 +565,7 @@ function PostsView({
                   </p>
                   <p className="text-xs text-gray-400">
                     <i className="fas fa-clock mr-1" />
-                    {new Date(p.createdAt).toLocaleString("vi-VN")}
+                    {new Date(p.created_at).toLocaleString("vi-VN")}
                   </p>
                 </div>
 
@@ -650,8 +618,8 @@ function PostEditor({
 }) {
   const [title, setTitle] = useState(initial?.title ?? "");
   const [excerpt, setExcerpt] = useState(initial?.excerpt ?? "");
-  const [content, setContent] = useState(initial?.content ?? "");
-  const [imageUrl, setImageUrl] = useState(initial?.imageUrl ?? "");
+  const [content, setContent] = useState(initial?.fullContent ?? "");
+  const [imageUrl, setImageUrl] = useState(initial?.image ?? "");
   const [published, setPublished] = useState(initial?.published ?? true);
   const [submitting, setSubmitting] = useState(false);
 
@@ -664,21 +632,21 @@ function PostEditor({
       const body = {
         title: title.trim(),
         excerpt: excerpt.trim(),
-        content: content.trim(),
-        imageUrl: imageUrl.trim() || null,
+        fullContent: content.trim(),
+        image: imageUrl.trim() || null,
         published,
       };
       if (isEdit) {
-        await apiRequest("PUT", `/api/admin/posts/${initial!.id}`, body);
+        await apiRequest("PUT", `http://localhost:8000/api/posts/${initial!.id}`, body);
         toast({ title: "Đã cập nhật bài viết" });
       } else {
-        await apiRequest("POST", "/api/admin/posts", body);
+        await apiRequest("POST", "http://localhost:8000/api/posts", body);
         toast({ title: "Đã tạo bài viết mới" });
       }
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/posts"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/posts"] });
+      queryClient.invalidateQueries({ queryKey: ["http://localhost:8000/api/posts"] });
       onClose();
     } catch (err: any) {
+      console.error("Lỗi Post bài:", err);
       toast({
         title: "Có lỗi xảy ra",
         description: err.message ?? "Vui lòng thử lại",
@@ -741,14 +709,14 @@ function PostEditor({
                 <label className="block text-sm font-medium text-gray-700 mb-1.5">
                   Nội dung đầy đủ <span className="text-red-500">*</span>
                 </label>
-                <Textarea
-                  value={content}
-                  onChange={(e) => setContent(e.target.value)}
-                  required
-                  rows={14}
-                  placeholder="Viết nội dung bài chia sẻ tại đây..."
-                  className="rounded-xl border-gray-200 focus:ring-primary/30"
-                />
+                <div className="border border-gray-200 rounded-xl overflow-hidden min-h-[500px]">
+                  <Editor
+                    tinymceScriptSrc={tinymceConfig.tinymceScriptSrc}
+                    value={content}
+                    onEditorChange={(newContent: string) => setContent(newContent)}
+                    init={tinymceConfig.init}
+                  />
+                </div>
               </div>
             </form>
           </div>
@@ -853,74 +821,6 @@ function PostEditor({
             </Button>
           </div>
         </div>
-      </div>
-    </div>
-  );
-}
-
-function SubscribersView({
-  subscribers,
-  loading,
-}: {
-  subscribers: Subscriber[];
-  loading: boolean;
-}) {
-  return (
-    <div>
-      <div className="mb-6">
-        <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
-          Người đăng ký Newsletter
-        </h1>
-        <p className="text-gray-500 text-sm mt-1">
-          Danh sách {subscribers.length} email đã đăng ký nhận tin từ CSF Solution.
-        </p>
-      </div>
-
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-        {loading ? (
-          <div className="p-10 text-center text-gray-400">
-            <i className="fas fa-spinner fa-spin text-2xl mb-2 block" />
-            Đang tải…
-          </div>
-        ) : subscribers.length === 0 ? (
-          <div className="p-12 text-center">
-            <i className="fas fa-envelope-open text-5xl text-gray-200 mb-3 block" />
-            <p className="text-gray-500">Chưa có người đăng ký nào.</p>
-          </div>
-        ) : (
-          <>
-            <div className="grid grid-cols-12 text-xs font-bold text-gray-400 uppercase tracking-wider px-5 py-3 bg-gray-50 border-b border-gray-100">
-              <div className="col-span-1">#</div>
-              <div className="col-span-4">Email</div>
-              <div className="col-span-3">Họ tên</div>
-              <div className="col-span-4">Ngày đăng ký</div>
-            </div>
-            <div className="divide-y divide-gray-50">
-              {subscribers.map((s, idx) => (
-                <div
-                  key={s.id}
-                  className="grid grid-cols-12 items-center px-5 py-3.5 text-sm hover:bg-gray-50/50 transition-colors"
-                >
-                  <div className="col-span-1 text-gray-400 text-xs">{idx + 1}</div>
-                  <div className="col-span-4 font-medium text-gray-800 truncate pr-4">
-                    {s.email}
-                  </div>
-                  <div className="col-span-3 text-gray-600 truncate pr-4">
-                    {s.name || <span className="text-gray-300 italic">—</span>}
-                  </div>
-                  <div className="col-span-4 text-gray-400 text-xs">
-                    <i className="fas fa-calendar-alt mr-1 text-primary/60" />
-                    {new Date(s.createdAt).toLocaleDateString("vi-VN", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </>
-        )}
       </div>
     </div>
   );

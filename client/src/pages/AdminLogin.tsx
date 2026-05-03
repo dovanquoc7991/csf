@@ -20,10 +20,6 @@ export default function AdminLogin() {
     setLoading(true);
     try {
       const u = await login(username, password);
-      if (u.role !== "admin") {
-        setError("Tài khoản không có quyền quản trị");
-        return;
-      }
       setLocation("/admin");
     } catch (err: any) {
       setError("Sai tên đăng nhập hoặc mật khẩu");

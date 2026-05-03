@@ -1,0 +1,219 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K1:21:15 PM [express] Serving on http://0.0.0.0:5000
+Browserslist: browsers data (caniuse-lite) is 12 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+1:21:19 PM [express] GET /api/auth/me 401 in 1ms :: {"error":"Unauthorized"}
+1:21:19 PM [express] GET /api/testimonials/xxx 200 in 8ms
+1:21:19 PM [express] GET /api/posts 304 in 26ms :: [{"id":2,"title":"Áp dụng HACCP cho doanh nghiệp vừa và nhỏ","excerpt":"Hướng dẫn từng bư…
+1:21:20 PM [express] GET /api/auth/me 401 in 0ms :: {"error":"Unauthorized"}
+1:21:20 PM [express] GET /api/posts 304 in 5ms :: [{"id":2,"title":"Áp dụng HACCP cho doanh nghiệp vừa và nhỏ","excerpt":"Hướng dẫn từng bướ…
+1:21:20 PM [express] GET /api/testimonials/xxx 200 in 11ms
+1:21:24 PM [express] GET /api/testimonials/xxx 200 in 4ms
+1:21:24 PM [express] GET /api/posts 200 in 3ms :: [{"id":2,"title":"Áp dụng HACCP cho doanh nghiệp vừa và nhỏ","excerpt":"Hướng dẫn từng bướ…
+1:21:24 PM [express] GET /api/auth/me 401 in 0ms :: {"error":"Unauthorized"}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m1:21:35 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/Header.tsx, /src/index.css?v=RFVkOYOls4ZFqdIklU3tn[22m
+1:21:41 PM [express] GET /api/auth/me 401 in 1ms :: {"error":"Unauthorized"}
+1:21:41 PM [express] GET /api/posts 304 in 15ms :: [{"id":2,"title":"Áp dụng HACCP cho doanh nghiệp vừa và nhỏ","excerpt":"Hướng dẫn từng bư…
+1:21:51 PM [express] GET /api/auth/me 401 in 1ms :: {"error":"Unauthorized"}
+1:22:01 PM [express] POST /api/auth/login 200 in 96ms :: {"id":1,"username":"admin","role":"admin"}
+1:22:01 PM [express] GET /api/auth/me 200 in 4ms :: {"id":1,"username":"admin","role":"admin"}
+1:22:01 PM [express] POST /api/admin/posts 201 in 16ms :: {"id":3,"title":"Bài test API","excerpt":"Tóm tắt test","content":"Nội dung test r…
+1:22:08 PM [express] DELETE /api/admin/posts/3 200 in 6ms :: {"ok":true}
+1:22:09 PM [express] GET /api/posts 200 in 3ms :: [{"id":2,"title":"Áp dụng HACCP cho doanh nghiệp vừa và nhỏ","excerpt":"Hướng dẫn từng bướ…
+1:22:14 PM [express] GET /api/auth/me 401 in 0ms :: {"error":"Unauthorized"}
+1:22:14 PM [express] GET /api/posts 304 in 2ms :: [{"id":2,"title":"Áp dụng HACCP cho doanh nghiệp vừa và nhỏ","excerpt":"Hướng dẫn từng bướ…
+1:22:14 PM [express] GET /api/testimonials/xxx 200 in 8ms
+1:23:03 PM [express] GET /api/posts/2 200 in 12ms :: {"id":2,"title":"Áp dụng HACCP cho doanh nghiệp vừa và nhỏ","excerpt":"Hướng dẫn từng b…
+1:23:26 PM [express] GET /api/posts/1 200 in 47ms :: {"id":1,"title":"Xu hướng công nghệ thực phẩm 2026","excerpt":"Tổng hợp những xu hướng …
+1:24:10 PM [express] GET /api/auth/me 401 in 1ms :: {"error":"Unauthorized"}
+1:24:17 PM [express] POST /api/auth/login 401 in 53ms :: {"error":"Sai tên đăng nhập hoặc mật khẩu"}
+1:24:22 PM [express] POST /api/auth/login 200 in 69ms :: {"id":1,"username":"admin","role":"admin"}
+1:24:31 PM [express] POST /api/auth/login 200 in 38ms :: {"id":1,"username":"admin","role":"admin"}
+1:24:31 PM [express] GET /api/admin/posts 200 in 5ms :: [{"id":2,"title":"Áp dụng HACCP cho doanh nghiệp vừa và nhỏ","excerpt":"Hướng dẫn từ…
+1:25:18 PM [express] POST /api/admin/posts 400 in 5ms :: {"error":"Dữ liệu không hợp lệ","details":[{"code":"too_small","minimum":20,"type":…
+1:25:37 PM [express] POST /api/admin/posts 201 in 9ms :: {"id":4,"title":"Áp dụng HACCP cho doanh nghiệp vừa và nhỏ","excerpt":"Áp dụng HACC…
+1:25:37 PM [express] GET /api/admin/posts 200 in 6ms :: [{"id":4,"title":"Áp dụng HACCP cho doanh nghiệp vừa và nhỏ","excerpt":"Áp dụng HACC…
+1:25:50 PM [express] GET /api/posts 200 in 7ms :: [{"id":4,"title":"Áp dụng HACCP cho doanh nghiệp vừa và nhỏ","excerpt":"Áp dụng HACCP cho …
+1:25:50 PM [express] GET /api/testimonials/xxx 200 in 12ms
+1:27:06 PM [express] GET /api/posts/2 304 in 5ms :: {"id":2,"title":"Áp dụng HACCP cho doanh nghiệp vừa và nhỏ","excerpt":"Hướng dẫn từng bư…
+1:27:15 PM [express] GET /api/posts/4 200 in 4ms :: {"id":4,"title":"Áp dụng HACCP cho doanh nghiệp vừa và nhỏ","excerpt":"Áp dụng HACCP cho…
+1:27:41 PM [express] GET /api/testimonials/xxx 200 in 14ms
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m1:28:54 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/ServicesSection.tsx, /src/index.css?v=RFVkOYOls4ZFqdIklU3tn[22m
+[2m1:28:55 PM[22m [36m[1m[vite][22m[39m [32m✨ new dependencies optimized: [33mframer-motion[32m[39m
+[2m1:28:55 PM[22m [36m[1m[vite][22m[39m [32m✨ optimized dependencies changed. reloading[39m
+1:29:01 PM [express] GET /api/auth/me 200 in 4ms :: {"id":1,"username":"admin","role":"admin"}
+1:29:01 PM [express] GET /api/posts 304 in 4ms :: [{"id":4,"title":"Áp dụng HACCP cho doanh nghiệp vừa và nhỏ","excerpt":"Áp dụng HACCP cho …
+1:29:04 PM [express] GET /api/posts 200 in 3ms :: [{"id":4,"title":"Áp dụng HACCP cho doanh nghiệp vừa và nhỏ","excerpt":"Áp dụng HACCP cho …
+1:29:04 PM [express] GET /api/testimonials/xxx 200 in 6ms
+1:29:04 PM [express] GET /api/auth/me 200 in 3ms :: {"id":1,"username":"admin","role":"admin"}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m1:29:51 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/Home.tsx, /src/index.css?v=RFVkOYOls4ZFqdIklU3tn[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m1:29:57 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/Home.tsx, /src/index.css?v=RFVkOYOls4ZFqdIklU3tn[22m [33m(x2)[39m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m1:30:21 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css?v=RFVkOYOls4ZFqdIklU3tn, /src/components/LanguageSelector.tsx[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m1:30:29 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css?v=RFVkOYOls4ZFqdIklU3tn, /src/components/LanguageSelector.tsx[22m [33m(x2)[39m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m1:30:41 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css?v=RFVkOYOls4ZFqdIklU3tn, /src/components/LanguageSelector.tsx[22m [33m(x3)[39m
+[1G[0K⠙[1G[0K

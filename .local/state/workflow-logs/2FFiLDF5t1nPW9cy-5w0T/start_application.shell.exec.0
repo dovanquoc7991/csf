@@ -1,0 +1,17 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K2:38:11 PM [express] Serving on http://0.0.0.0:5000
+Browserslist: browsers data (caniuse-lite) is 13 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+2:38:18 PM [express] GET /api/auth/me 401 in 3ms :: {"error":"Unauthorized"}
+2:38:18 PM [express] GET /api/testimonials/xxx 200 in 24ms
+2:38:18 PM [express] GET /api/posts 200 in 25ms :: [{"id":2,"title":"Áp dụng HACCP cho doanh nghiệp vừa và nhỏ","excerpt":"Hướng dẫn từng bư…
+2:38:27 PM [express] GET /api/auth/me 401 in 1ms :: {"error":"Unauthorized"}
+2:38:27 PM [express] GET /api/auth/me 304 in 7ms :: {"id":1,"username":"admin","role":"admin"}
+2:38:27 PM [express] GET /api/posts 304 in 10ms :: [{"id":2,"title":"Áp dụng HACCP cho doanh nghiệp vừa và nhỏ","excerpt":"Hướng dẫn từng bư…
+2:38:27 PM [express] GET /api/testimonials/xxx 200 in 33ms
+2:38:42 PM [express] POST /api/auth/login 200 in 65ms :: {"id":1,"username":"admin","role":"admin"}
+2:39:22 PM [express] GET /api/admin/posts 200 in 60ms :: [{"id":2,"title":"Áp dụng HACCP cho doanh nghiệp vừa và nhỏ","excerpt":"Hướng dẫn t…

@@ -10,14 +10,14 @@ interface PublicPost {
   id: number;
   title: string;
   excerpt: string;
-  imageUrl: string | null;
-  createdAt: string;
+  image: string | null;
+  created_at: string;
 }
 
 export default function Posts() {
   const { t } = useTranslation("blogSection");
   const { data: posts = [], isLoading } = useQuery<PublicPost[]>({
-    queryKey: ["/api/posts"],
+    queryKey: ["http://localhost:8000/api/posts"],
   });
 
   return (
@@ -75,9 +75,9 @@ export default function Posts() {
                   <Link href={`/posts/${post.id}`} className="block h-full">
                     <Card className="group overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 cursor-pointer h-full border border-gray-100 rounded-2xl">
                       <div className="relative w-full h-52 overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200">
-                        {post.imageUrl ? (
+                        {post.image ? (
                           <img
-                            src={post.imageUrl}
+                            src={post.image}
                             alt={post.title}
                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                           />
@@ -88,7 +88,7 @@ export default function Posts() {
                         )}
                         <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-gray-700 text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
                           <i className="fas fa-calendar-alt text-primary mr-1" />
-                          {new Date(post.createdAt).toLocaleDateString("vi-VN")}
+                          {new Date(post.created_at).toLocaleDateString("vi-VN")}
                         </div>
                       </div>
                       <CardContent className="p-6">

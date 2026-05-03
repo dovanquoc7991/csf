@@ -4,7 +4,6 @@ import { apiRequest } from "@/lib/queryClient";
 export interface AuthUser {
   id: number;
   username: string;
-  role: string;
 }
 
 interface AuthContextValue {
@@ -23,15 +22,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const refresh = async () => {
     try {
-      const res = await fetch("/api/auth/me", { credentials: "include" });
-      if (res.ok) {
-        const u = await res.json();
-        setUser(u);
-      } else {
-        setUser(null);
-      }
-    } catch {
+      // Sử dụng apiRequest để đảm bảo gửi đúng headers và xử lý lỗi
+      const res = await apiRequest("GET", "http://localhost:8000/api/user");
+      const u = await res.json();
+      setUser(u);
+    } catch (error: any) {
+      // Nếu có lỗi (ví dụ: 401 Unauthorized), đặt user về null
       setUser(null);
+      // Có thể log lỗi để debug nếu cần
+      console.error("Lỗi khi làm mới thông tin người dùng:", error);
     } finally {
       setLoading(false);
     }
@@ -42,14 +41,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (username: string, password: string) => {
-    const res = await apiRequest("POST", "/api/auth/login", { username, password });
+    const res = await apiRequest("POST", "http://localhost:8000/api/login", { username, password });
     const u = (await res.json()) as AuthUser;
     setUser(u);
     return u;
   };
 
   const logout = async () => {
-    await apiRequest("POST", "/api/auth/logout");
+    await apiRequest("POST", "http://localhost:8000/api/logout");
     setUser(null);
   };
 

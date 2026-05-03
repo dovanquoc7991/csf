@@ -8,9 +8,9 @@ interface PublicPost {
   id: number;
   title: string;
   excerpt: string;
-  content: string;
-  imageUrl: string | null;
-  createdAt: string;
+  fullContent: string;
+  image: string | null;
+  created_at: string;
 }
 
 export default function PostDetail() {
@@ -18,7 +18,7 @@ export default function PostDetail() {
   const id = params?.id;
 
   const { data: post, isLoading, isError } = useQuery<PublicPost>({
-    queryKey: [`/api/posts/${id}`],
+    queryKey: [`http://localhost:8000/api/posts/${id}`],
     enabled: !!id,
   });
 
@@ -58,7 +58,7 @@ export default function PostDetail() {
                 </h1>
                 <div className="flex items-center gap-3 text-white/85 text-sm">
                   <i className="fas fa-calendar-alt text-accent" />
-                  {new Date(post.createdAt).toLocaleDateString("vi-VN", {
+                  {new Date(post.created_at).toLocaleDateString("vi-VN", {
                     year: "numeric",
                     month: "long",
                     day: "numeric",
@@ -68,9 +68,9 @@ export default function PostDetail() {
             </section>
 
             <article className="container mx-auto px-4 py-12 md:py-16 max-w-4xl">
-              {post.imageUrl && (
+              {post.image && (
                 <img
-                  src={post.imageUrl}
+                  src={post.image}
                   alt={post.title}
                   className="w-full h-64 md:h-[420px] object-cover rounded-3xl shadow-2xl mb-10 -mt-20 md:-mt-24 relative z-10 border-4 border-white"
                 />
@@ -78,9 +78,10 @@ export default function PostDetail() {
               <p className="text-lg text-gray-700 italic border-l-4 border-primary pl-5 mb-10 bg-gradient-to-r from-primary/5 to-transparent py-4 rounded-r-lg">
                 {post.excerpt}
               </p>
-              <div className="prose prose-lg max-w-none text-gray-800 whitespace-pre-wrap leading-relaxed">
-                {post.content}
-              </div>
+              <div 
+                className="prose prose-lg max-w-none text-gray-800 leading-relaxed"
+                dangerouslySetInnerHTML={{ __html: post.fullContent }}
+              />
             </article>
           </>
         )}

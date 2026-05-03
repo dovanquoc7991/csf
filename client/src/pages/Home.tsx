@@ -44,7 +44,6 @@ export default function Home() {
         <VisionSection />
         <TestimonialsSection />
         <BlogSection />
-        <NewsletterSection />
         <ContactSection />
       </main>
       <Footer />
