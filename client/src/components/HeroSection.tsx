@@ -21,10 +21,10 @@ export default function HeroSection() {
 
       <div className="relative z-10 container mx-auto px-4 h-full min-h-[85vh] flex items-center py-20">
         <div className="max-w-3xl text-white">
-          <span className="inline-flex items-center bg-white/15 backdrop-blur-sm border border-white/30 text-white text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
+          {/* <span className="inline-flex items-center bg-white/15 backdrop-blur-sm border border-white/30 text-white text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
             <i className="fas fa-leaf text-accent mr-2"></i>
             CSF Solution · Food Tech Consulting
-          </span>
+          </span> */}
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold font-heading mb-6 leading-tight">
             {tHero("company_full_name")}
           </h1>

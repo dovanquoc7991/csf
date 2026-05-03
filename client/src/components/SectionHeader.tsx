@@ -30,24 +30,6 @@ export default function SectionHeader({
         className,
       )}
     >
-      {badge && (
-        <span
-          className={cn(
-            "inline-flex items-center text-xs font-bold uppercase tracking-[0.18em] px-4 py-1.5 rounded-full mb-4",
-            light
-              ? "bg-white/15 text-white border border-white/30 backdrop-blur-sm"
-              : "bg-primary/10 text-primary border border-primary/20",
-          )}
-        >
-          <span
-            className={cn(
-              "w-1.5 h-1.5 rounded-full mr-2",
-              light ? "bg-accent" : "bg-primary",
-            )}
-          />
-          {badge}
-        </span>
-      )}
       <h2
         className={cn(
           "text-3xl md:text-4xl lg:text-5xl font-bold font-heading mb-5 leading-tight",
